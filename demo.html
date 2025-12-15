@@ -1,0 +1,24 @@
+<button onclick="sharePDF()">Download & Share PDF</button>
+
+<script>
+async function sharePDF() {
+  const pdfUrl = "https://git-scm.com/cheat-sheet.pdf";
+
+  const response = await fetch(pdfUrl);
+  const blob = await response.blob();
+
+  const file = new File([blob], "document.pdf", {
+    type: "application/pdf"
+  });
+
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    await navigator.share({
+      title: "My PDF",
+      text: "Here is the PDF",
+      files: [file]
+    });
+  } else {
+    alert("Sharing not supported on this device");
+  }
+}
+</script>
